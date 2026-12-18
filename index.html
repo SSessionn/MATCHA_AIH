@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MATCHA: Your Smart Study Space</title>
+<meta name="claude:search" content="MATCHA is a student study space with subjects, homework tracking, AI-written lessons, a tutor and quizzes. Black and green design with a pixel font.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050805;--card:#0e1610;--line:#24402b;--ink:#eef6ef;--dim:#9fb3a3;--g:#4ade80;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+h1,h2,h3,nav button,header{font-family:var(--head,'Pixelify Sans',monospace)}h2,h3{margin:4px 0}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}header b{color:var(--g);font-size:22px;margin-right:auto}
+.wrap{display:flex;align-items:flex-start;gap:14px;padding:14px}main{flex:1;min-width:0;display:grid;gap:12px}
+nav{order:2;width:190px;border:1px solid var(--line);border-radius:12px;padding:8px}nav button{display:block;width:100%;margin:3px 0;text-align:left}
+.hide nav{display:none}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
+button{cursor:pointer}button:hover,[aria-current]{border-color:var(--g);color:var(--g)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.card input,.card select,.card textarea,.card button{background:var(--bg);margin:3px 0}
+.dim{color:var(--dim)}.g{color:var(--g)}textarea{width:100%}pre{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}label{display:block}body.big{font-size:19px}.light{--bg:#eef3ef;--card:#fff;--line:#7f9a88;--ink:#0b1a10;--dim:#37493c;color-scheme:light}.light .card,.light .box,.light nav,.light .tile .ico{box-shadow:0 2px 10px rgba(0,0,0,.12)}.hc{--bg:#000;--card:#000;--line:#fff;--ink:#fff;--dim:#fff;--g:#8f8}#modal{position:fixed;inset:0;z-index:20;display:flex;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px;background:rgba(0,0,0,.75)}.box{margin:auto;width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;font-family:system-ui,sans-serif}.box>label{font-weight:600;margin:14px 0 4px}.box select,.box>input,.box>button{width:100%;background:var(--bg)}.box>input{margin-top:6px}.box>button{background:var(--g);color:var(--bg);font-weight:700}#se{color:var(--g)}
+#load{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:var(--bg)}.spin{width:64px;height:64px;border:6px solid var(--line);border-top-color:var(--g);border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+.scene{text-align:center;border-radius:20px;padding:22px 16px;margin:8px 0;border:2px solid var(--g);font-size:1.15em}.s0{background:linear-gradient(160deg,color-mix(in srgb,var(--g) 25%,var(--card)),var(--card))}.s1{background:linear-gradient(160deg,color-mix(in srgb,#38bdf8 25%,var(--card)),var(--card))}.s2{background:linear-gradient(160deg,color-mix(in srgb,#c084fc 25%,var(--card)),var(--card))}.s3{background:linear-gradient(160deg,color-mix(in srgb,#fb923c 25%,var(--card)),var(--card))}.hero{font-size:80px;display:inline-block;animation:bob 2s ease-in-out infinite}.in{animation:pop .5s}.line.new{animation:rise .6s}mark{background:var(--g);color:var(--bg);border-radius:6px;padding:0 5px}.rain i{position:fixed;top:-40px;z-index:25;font-size:26px;pointer-events:none;animation:fall 2.5s ease-in forwards}@keyframes pop{from{transform:scale(.8) rotate(-2deg);opacity:0}}@keyframes rise{from{transform:translateY(18px);opacity:0}}@keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}@media(prefers-reduced-motion:reduce){.hero,.in,.line.new{animation:none}.rain{display:none}}
+.card .qz,.card .uz,.card .cz,.card .hz{border-radius:999px;font-weight:700;margin:4px 4px 4px 0}.card .qz{background:var(--g);color:var(--bg)}.card .uz{border:2px dashed var(--g)}.card .cz{background:linear-gradient(90deg,#f59e0b,#fde047);color:#111;border-color:#f59e0b}.card .hz{border:2px solid #f87171;color:#f87171}button:disabled{opacity:.5;cursor:not-allowed}#studyclock{font-variant-numeric:tabular-nums}.ov{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:20px;background:rgba(0,0,0,.9);color:#fff}.big{font-size:56px;margin:0}
+.hero2{display:grid;gap:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--g) 18%,var(--card)),var(--card))}.who{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 28px 'Pixelify Sans',monospace;background:var(--g);color:var(--bg);border:4px solid var(--card);box-shadow:0 0 0 2px var(--g)}.rankbox{display:flex;align-items:center;gap:8px;margin-left:auto;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.ladder{display:flex;gap:6px;flex-wrap:wrap}.stats3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border:1px solid var(--line);border-radius:14px;background:var(--bg)}.stats3>div{padding:10px 14px;border-right:1px solid var(--line)}.stats3>div:last-child{border:0}
+.sec{display:flex;align-items:center;gap:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-size:12px;font-weight:700;margin:14px 0 2px}.sec:after{content:'';flex:1;height:1px;background:var(--line)}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.tile{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:0;background:none;padding:10px 4px}.tile .ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--g) 16%,var(--card));border:1px solid var(--line);transition:transform .15s,border-color .15s}.tile:hover .ico{transform:translateY(-4px);border-color:var(--g)}
+#tour{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:auto;max-width:440px;z-index:18}#tour .card{border-color:var(--g)}body.touring main{padding-bottom:260px}.spot,.target{position:relative;z-index:15}.target{outline:3px solid var(--g);box-shadow:0 0 0 9999px rgba(0,0,0,.6)}
+.spot{z-index:16!important;outline:3px solid var(--g);box-shadow:0 0 14px var(--g)}.bar{height:10px;background:var(--g);border-radius:4px}progress{width:100%;accent-color:var(--g)}
+@media(max-width:700px){.wrap{display:block}nav{width:auto;margin-bottom:12px}}
+</style></head><body>
+<header><b>MATCHA</b><span id="stats"></span><span id="studyclock"></span><button id="tb" data-a="focus">▶ Start studying</button><button id="bell"></button><button id="menu">☰ Menu</button></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div><div id="over"></div>
+<script>
+const $=id=>document.getElementById(id), KEY='matcha-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={user:null,subjects:[],tasks:[],topics:{},scores:[],xp:0,hide:false,mins:{},start:0,plan:'',big:false,hc:false,grades:[],tour:0,courses:{},font:'Pixel',mode:'dark',theme:'Matcha',accent:'#4ade80'};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let H=[],sure=false,page='Dashboard',subj='',cur='',quiz=null,busy='',err='',ai;
+const card=h=>`<section class="card">${h}</section>`;
+const btn=(act,text,arg='')=>`<button data-a="${act}" data-v="${esc(arg)}">${text}</button>`;
+const opts=(a,sel)=>a.map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('');
+const today=()=>new Date().toLocaleDateString('en-CA');
+const open=()=>S.tasks.filter(t=>!t.done).sort((a,b)=>a.due.localeCompare(b.due));
+const T=()=>S.topics[cur];
+const list=s=>Object.values(S.topics).filter(t=>t.s===s);
+const who=()=>`Student: grade ${S.user.grade} (grades run 1 to 10), curriculum ${S.user.board||'not stated'}. Match the usual syllabus, vocabulary, difficulty and examples for exactly this grade and curriculum; do not go above it. ${+S.user.grade<=3?'Use very short sentences and everyday words.':+S.user.grade<=6?'Use simple language and familiar examples.':'Explain terms clearly.'} Keep everything suitable for children. If unsure what the curriculum covers, say so where the format allows.`;
+const GRADES=['1','2','3','4','5','6','7','8','9','10'];
+const list2=s=>s?s.split(','):[];
+const NCTB='Bangladesh National Curriculum (NCTB)';
+const CUR={
+[NCTB]:g=>g<=2?['Bangla,English,Mathematics']:g<=5?['Bangla,English,Mathematics,Science,Bangladesh and Global Studies,Religion and Moral Education']:g<=8?['Bangla,English,Mathematics,Science,Bangladesh and Global Studies,ICT,Religion and Moral Education']:['Bangla,English,Mathematics,ICT,Religion and Moral Education','Physics,Chemistry,Biology,Higher Mathematics,Accounting,Business Entrepreneurship,Finance and Banking,Bangladesh and Global Studies,Science,History,Geography,Civics,Economics'],
+'Cambridge':g=>g<=8?['English,Mathematics,Science','Computing,Global Perspectives']:['English,Mathematics','Additional Mathematics,Physics,Chemistry,Biology,Computer Science,Accounting,Business Studies,Economics'],
+'Pearson Edexcel':g=>g<=8?['English,Mathematics,Science','Computing']:['English Language,Mathematics','Further Pure Mathematics,Physics,Chemistry,Biology,ICT,Accounting,Business,Economics'],
+'IB':g=>g<=5?['Language,Mathematics,Science,Social Studies','Arts']:['Language and Literature,Language Acquisition,Individuals and Societies,Sciences,Mathematics','Arts,Design,Physical and Health Education'],
+'Other':()=>['English,Mathematics','Science,Social Studies']};
+const boxes=(c,g)=>{const [a,b]=CUR[c](+g),box=(s,on)=>`<label><input type="checkbox" class="us" value="${s}" ${on}> ${s}</label>`;return list2(a).map(s=>box(s,'checked')).join('')+(b?'<p class="dim">Optional or group subjects</p>'+list2(b).map(s=>box(s,'')).join(''):'')};
+function modal(){
+ document.querySelector('header').inert=document.querySelector('.wrap').inert=!S.user;
+ if(S.user){$('modal')?.remove();return}
+ if($('modal'))return;
+ document.body.insertAdjacentHTML('beforeend',`<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="box"><h2 id="mh">Welcome to MATCHA</h2><p class="dim">Set up your study space. No password or real name needed.</p><label for="uc">1. Curriculum</label><select id="uc"><option value="">Select your curriculum</option>${opts(Object.keys(CUR))}</select><input id="uo" placeholder="Curriculum name" aria-label="Curriculum name" hidden><label for="ug">2. Grade</label><select id="ug" disabled><option value="">Select your grade</option>${opts(GRADES)}</select><label>3. Subjects</label><div id="subs" class="dim">Choose your curriculum and grade first.</div><input id="ux" placeholder="Other subjects, separated by commas" aria-label="Other subjects"><label for="un">4. Nickname</label><input id="un" placeholder="Not your real name" maxlength="20"><p id="se" role="alert"></p>${btn('setup','Create my study space')}</div></div>`);
+}
+const level=()=>S.user.grade+'|'+S.user.board;
+const FONTS={Pixel:["'Pixelify Sans',monospace",'system-ui'],Clean:['system-ui','system-ui'],Rounded:['Nunito,sans-serif','Nunito,sans-serif'],Serif:['Georgia,serif','Georgia,serif']};
+const THEMES={Matcha:['#4ade80','#050805','#0e1610'],Ocean:['#38bdf8','#06101f','#0f1d33'],Grape:['#c084fc','#0f0818','#1c1029'],Sunset:['#fb923c','#140a05','#24150c'],Rose:['#fb7185','#15070c','#271017'],Gold:['#facc15','#0d0c05','#1c1a0c']};
+function readable(hex,light){let c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)||0);const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)},bg=light?.9:.01;let n=0;const ok=()=>{const L=lum(c);return (Math.max(L,bg)+.05)/(Math.min(L,bg)+.05)>=(light?5.5:4.5)};while(n++<80&&!ok())c=c.map(v=>light?v*.92:v*1.1+8);return '#'+c.map(v=>Math.min(255,Math.round(v)).toString(16).padStart(2,'0')).join('')}
+function look(){const b=document.body,t=THEMES[S.theme]||THEMES.Matcha,f=FONTS[S.font]||FONTS.Pixel;b.classList.toggle('light',S.mode==='light');S.hc?b.style.removeProperty('--g'):b.style.setProperty('--g',readable(S.accent,S.mode==='light'));b.style.setProperty('--head',f[0]);b.style.fontFamily=f[1];['--bg','--card'].forEach((k,i)=>S.mode==='dark'&&!S.hc?b.style.setProperty(k,t[i+1]):b.style.removeProperty(k))}
+const about=()=>`${who()} Subject: ${T().s}. Chapter: ${T().c}. Unit: ${T().u}. Topic: ${T().t}.`;
+
+function next(){
+ const t=open()[0];
+ if(t&&(new Date(t.due)-new Date(today()))/864e5<=2)return `Finish “${esc(t.title)}” (due ${t.due}). ${btn('go','Open My Work','My Work')}`;
+ const all=Object.entries(S.topics), weak=all.find(([,x])=>x.weak?.length), fresh=all.find(([,x])=>!x.done);
+ const p=weak||fresh;
+ if(p)return `${weak?'Revise':'Learn'} ${esc(p[1].t)} (${esc(p[1].s)})${weak?(weak[1].blind?.length?' because you were sure but wrong on a question':' because your last quiz showed gaps'):''}. ${btn('topic','Start',p[0])}`;
+ return `Build your first course. ${btn('go','Open My Learning','My Learning')}`;
+}
+const views={
+Dashboard:()=>{
+ const r=rank(),nx=RANKS[r.i+1],h=new Date().getHours(),n=esc(S.user.name),done=Object.values(S.topics).filter(t=>t.done).length,
+ tile=(p,e,sub)=>`<button class="tile" data-a="go" data-v="${p}"><span class="ico">${e}</span><b>${p}</b><small class="dim">${sub}</small></button>`,
+ sec=(t,a)=>`<div class="sec">${t}</div><div class="tiles">${a.join('')}</div>`;
+ return `<section class="card hero2"><h2 class="g">${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}!</h2><p class="dim">Pick a tile below, or follow “Study next”.</p>
+ <div class="who"><div class="avatar" aria-hidden="true">${n.charAt(0).toUpperCase()}</div><div><b>${n}</b><br><span class="dim">Grade ${S.user.grade} · ${esc(S.user.board)}</span></div><div class="rankbox">${rankIcon(r.c,56)}<div><b style="color:${r.c}">${r.n}</b><br><span class="dim">${S.xp} EXP</span></div></div></div>
+ <progress value="${nx?S.xp-r.min:1}" max="${nx?nx.min-r.min:1}" aria-label="Progress to next rank"></progress><span class="dim">${nx?`${nx.min-S.xp} EXP to ${nx.n}`:'Top rank reached!'}</span>
+ <div class="ladder">${RANKS.map((x,i)=>`<span title="${x.n}" style="opacity:${i<=r.i?1:.3}">${rankIcon(x.c,26)}</span>`).join('')}</div>
+ <div class="stats3"><div><span class="dim">Studied today</span><br><b>${clock((S.sec||{})[today()]||0)}</b></div><div><span class="dim">Open work</span><br><b>${open().length}</b></div><div><span class="dim">Lessons done</span><br><b>${done}</b></div></div></section>`
+ +sec('Plan',[tile('Study Next','🚀',next().replace(/<[^>]*>/g,'').slice(0,28)+'…'),tile('My Subjects','📚',S.subjects.length+' subjects'),tile('My Work','📝',open().length+' open')])
+ +sec('Learn',[tile('My Learning','🧠',done+' lessons done')])
+ +sec('Track',[tile('My Progress','📊','Scores and revision'),tile('Grades','🎯',S.grades.length+' marks'),tile('Parent / Teacher','👪','Read-only view')])
+ +sec('Focus',[tile('Focus Mode','⏱️','Study timer')])
+ +sec('You',[tile('About AI','🤖','How it works'),tile('Settings','⚙️','Look, text, grade')])
+},
+'Study Next':()=>card(`<h2>🚀 Study next</h2><p>${next()}</p>${btn('plan','Make my AI study plan')}<pre>${esc(S.plan)}</pre><p class="dim">How it is chosen: urgent work first, then topics where a quiz showed gaps or blind spots, then new lessons. The study plan is written by AI from your deadlines, weak topics and study time. AI can make mistakes.</p>`),
+'My Subjects':()=>card(`<input id="ns" placeholder="New subject"> ${btn('addS','Add subject')}`)+S.subjects.map(s=>card(`<h3>${esc(s)}</h3><p>${list(s).filter(t=>t.done).length}/${list(s).length} lessons done</p>${btn('learn','Study',s)} ${btn('renS','Rename to the name typed above',s)} ${btn('delS','Remove',s)}`)).join(''),
+'My Work':()=>card(`<input id="tt" placeholder="Title"> <select id="ts">${opts(S.subjects)}</select> <select id="tk">${opts(['Homework','Assignment','Test'])}</select> <input id="td" type="date" aria-label="Due date"> <select id="tp">${opts(['High','Medium','Low'],'Medium')}</select> ${btn('addT','Add work')}`)+card([...S.tasks].sort((a,b)=>a.done-b.done||a.due.localeCompare(b.due)).map(t=>`<p><b>${esc(t.title)}</b> <span class="dim">${esc(t.s)}, ${t.kind}, ${t.p} priority, due ${t.due}${!t.done&&t.due<today()?', OVERDUE':''}</span><br>${btn('done',t.done?'Undo':'Mark done',t.id)} ${btn('delT','Delete',t.id)}</p>`).join('')||'No work yet. Add your first task above.'),
+'My Learning':()=>{
+ seed();
+ if(cur&&T())return lesson();
+ let last='';
+ return card(`<select id="pick" aria-label="Subject">${opts(S.subjects,subj)}</select> ${btn('course','Build course with AI')}<br><input id="nt" placeholder="Or type your own topic"> ${btn('addTopic','Add topic')}`)+card(Object.entries(S.topics).filter(([,t])=>t.s===subj).map(([k,t])=>{const h=t.c+' › '+t.u,head=h!==last?`<h3>${esc(h)}</h3>`:'';last=h;return head+btn('topic',`${t.done?'✓':t.text?'▶':'○'} ${esc(t.t)}`,k)}).join('<br>')||'No lessons yet. Press “Build course with AI” above.')+examBox()},
+'About AI':()=>card(`<h2>How the AI works</h2><h3>Where the AI is</h3><p>Five AI features: the course builder, the lesson writer, the tutor, the quiz maker and the study plan. Each one is a live request to an AI model. The prompt includes your grade, curriculum and topic, so the answer fits you. The tutor and the study plan also use what you typed, your deadlines and your weak topics.</p><h3>Not AI, just rules we wrote</h3><p>Study Next order, ranks and EXP, the grade forecast, quiz unlock times, break reminders and the activity check. You can follow each rule in the code.</p><h3>Pre-written content</h3><p>The ready-made maths lessons were written with AI help and must be checked by the team before they are shown as correct.</p><h3>Limits</h3><ul><li>AI can make mistakes. Check lessons with your textbook.</li><li>It does not know an official syllabus, so content is not curriculum-approved.</li><li>A short quiz only hints at gaps. It does not measure ability.</li><li>The timer cannot prove someone is really studying. It checks for activity.</li><li>This app gives no medical advice.</li></ul><h3>Privacy</h3><p>Sample data only. No passwords, real names or photos. Everything is stored in this browser.</p><h3>Credits</h3><p>Fonts: Pixelify Sans and Nunito (Google Fonts). Built with AI help from Claude. Team members and roles: add yours here before the demo.</p>`),
+'My Progress':()=>card(`<h2>${rankIcon(rank().c,30)} ${rank().n} · ${S.xp} EXP</h2><p>${S.tasks.filter(t=>t.done).length} tasks completed</p>${S.subjects.map(s=>{const l=list(s),d=l.filter(t=>t.done).length;return `<div>${esc(s)}: ${d}/${l.length} lessons<progress value="${d}" max="${l.length||1}"></progress></div>`}).join('')}`)+card(`${chart()}<h3>Quiz scores</h3>${S.scores.map(q=>`<div>${q.d}: ${esc(q.n)}, ${q.sc}</div>`).join('')||'No quizzes yet.'}<h3>Needs revision</h3>${Object.entries(S.topics).filter(([,t])=>t.weak?.length).map(([k,t])=>`<p>${btn('topic',esc(t.t),k)} ${esc(t.weak.join(', '))}</p>`).join('')||'Nothing flagged yet.'}`),
+Grades:()=>card(`<h2>Grade tracker</h2><select id="gs">${opts(S.subjects)}</select> <input id="gn" placeholder="Test name"> <input id="gm" type="number" min="0" placeholder="Your mark"> <input id="gx" type="number" min="1" placeholder="Out of"> ${btn('addG','Add mark')}<p class="dim">Add marks oldest first. Current grade is the average of your percentages. The next-test estimate is your latest percentage plus your average change per test, kept between 0 and 100. The future grade is the average including that estimate. It is a rough guide, not a promise.</p>`)+S.subjects.map(s=>{const g=S.grades.filter(x=>x.s===s);if(!g.length)return '';return card(`<h3>${esc(s)}</h3><p>Current: <b class="g">${avg(g.map(x=>x.pct)).toFixed(1)}%</b><br>${forecast(g)}</p>`+g.map(x=>`<div>${esc(x.n)}: ${x.pct.toFixed(1)}% ${btn('delG','Delete',x.id)}</div>`).join(''))}).join(''),
+'Focus Mode':()=>card(`<h2>Focus Mode</h2><p class="big">${clock((S.sec||{})[today()]||0)}</p><p>studied today</p>${S.run?btn('stop','Pause'):btn('focus','Start studying')}<p class="dim">EXP: 2 for every 10 minutes studied and 50 more for reaching 2 hours in a day. After every hour you get a 15-minute break. Time counts only while this page is open and you are active. The app cannot prove you are really studying, so it checks for activity and asks you to confirm.</p>`)+card(chart()),
+'Parent / Teacher':()=>card(`<h2>Parent or teacher view</h2><p class="dim">Read-only summary of ${esc(S.user.name)} on this device.</p><p>Overdue work: ${open().filter(t=>t.due<today()).length}<br>Open work: ${open().length}<br>Lessons completed: ${Object.values(S.topics).filter(t=>t.done).length}<br>Needs revision: ${esc(Object.values(S.topics).flatMap(t=>t.weak||[]).join(', ')||'nothing flagged')}</p>`)+card(chart()+'<h3>Recent quiz scores</h3>'+(S.scores.slice(0,5).map(q=>`<div>${esc(q.n)}: ${q.sc}</div>`).join('')||'No quizzes yet.')),
+Settings:()=>card(`<h2>Demo tools</h2><p class="dim">For presentations. Sample work and marks are fake data, and study time and EXP are never faked.</p>${btn('sample','Load sample work and marks')} ${btn('fast',S.fast?'Short unlock times: on':'Short unlock times: off')}`)+card(`<h2>Grade and curriculum</h2><select id="cg" aria-label="Grade">${opts(GRADES,S.user.grade)}</select> <select id="cb" aria-label="Curriculum">${opts([...new Set([...Object.keys(CUR),S.user.board])],S.user.board)}</select> ${btn('level','Change')}<p class="dim">Each grade and curriculum keeps its own courses. Update subjects in My Subjects.</p>`)+card(`<h2>Appearance</h2><p>Colour theme</p>${Object.keys(THEMES).map(n=>btn('theme',(n===S.theme?'✓ ':'')+n,n)).join(' ')}<p>Your own highlight colour <input type="color" id="sc" value="${esc(S.accent)}"></p><p>Mode <select id="sm">${opts(['dark','light'],S.mode)}</select></p><p>Font <select id="sf">${opts(Object.keys(FONTS),S.font)}</select></p>${btn('plain','Reset appearance')}`)+card(`<h2>Accessibility</h2>${btn('big',S.big?'Large text: on':'Large text: off')} ${btn('hc',S.hc?'High contrast: on':'High contrast: off')} ${btn('replay','Replay the introduction')}`)+card(`<h2>Reset all data</h2><p class="dim">Erases the profile, subjects, work, courses, scores, marks, study time and settings saved in this browser. This cannot be undone.</p>${sure?btn('wipe','Yes, erase everything')+' '+btn('nowipe','Cancel'):btn('askwipe','Reset all data')}`)
+};
+function lesson(){
+ const t=T();
+ return card(`${btn('back','Back to course')}<h2>${esc(t.t)}</h2>${player(t)}<textarea id="notes" rows="3" placeholder="My notes">${esc(t.notes)}</textarea>`)
+ +card(`<h3>AI tutor</h3>${(t.chat||[]).map(m=>`<pre class="${m.role==='user'?'g':''}">${esc(m.content)}</pre>`).join('')}<input id="ask" placeholder="Ask about this topic"> ${btn('ask','Ask')} ${['Explain it more simply','Give me an example','Give me a hint, not the answer'].map(q=>btn('ask',q,q)).join(' ')}`)+quizBox(t);
+}
+function quizView(){
+ const q=quiz;
+ return card(`<h2>${esc(q.name)}</h2>${q.end&&!q.result?'<p class="g" id="clock"></p>':''}${q.items.map((x,i)=>`<p><b>${i+1}. ${esc(x.q)}</b></p>${x.options.map((o,j)=>`<label><input type="radio" name="q${i}" data-i="${i}" value="${j}" ${q.pick[i]===j?'checked':''} ${q.result?'disabled':''}> ${esc(o)}</label>`).join('')}<p class="dim">How sure are you? ${[['sure','Sure'],['unsure','Not sure'],['guess','Guessing']].map(([v,l])=>`<label style="display:inline"><input type="radio" name="c${i}" data-c="${i}" value="${v}" ${(q.conf||[])[i]===v?'checked':''} ${q.result?'disabled':''}> ${l}</label>`).join(' ')}</p>${q.result?`<p class="${q.pick[i]===x.answer?'g':''}">${q.pick[i]===x.answer?'Correct':'Incorrect. Answer: '+esc(x.options[x.answer])}. ${esc(x.why)}</p>`:''}`).join('')}<p>${q.result||btn('submit','Submit answers')}</p>${btn('close','Close quiz')}<p class="dim">AI can make mistakes. A short quiz only hints at possible gaps.</p>`);
+}
+function render(){
+ $('stats').textContent=S.user?`${S.user.name} · Grade ${S.user.grade} · ${rank().n} · ${S.xp} EXP`:'';
+ $('bell').textContent=`🔔 ${open().filter(t=>(new Date(t.due)-new Date(today()))/864e5<=2).length}`;
+ document.body.classList.toggle('hide',(S.hide&&S.tour<0)||!S.user);
+ modal();look();hdr();overlay();document.body.classList.toggle('big',S.big);document.body.classList.toggle('hc',S.hc);
+ $('nav').innerHTML=Object.keys(views).map(p=>`<button data-a="go" data-v="${p}" ${p===page?'aria-current="page"':''}>${p}</button>`).join('');
+ const note=(S.user&&S.tour>=0?tourCard():'')+(ai===null?card('AI is not available in this view. Subjects, work and notes still work.'):'')+(busy?'<div id="load" role="status"><div class="spin"></div><h3>'+busy+'</h3><p class="dim">The AI is working. This can take a little while.</p></div>':'')+(err?card(esc(err)):'');
+ $('main').innerHTML=(S.user&&(H.length||quiz)&&!busy?`<div><button data-a="goback">← Back</button></div>`:'')+note+(!S.user?'':quiz?quizView():views[page]())+'<p class="dim">AI can make mistakes. Check AI-written courses, lessons, tutor replies, quizzes and plans. Fonts: Pixelify Sans and Nunito from Google Fonts. This app was built with AI help.</p>';
+ if(S.user&&S.tour>=0)$('nav').querySelector(`[data-v="${steps[S.tour][0]}"]`)?.classList.add('spot');
+ const key=S.user&&S.tour>=0?S.tour:-1;document.body.classList.toggle('touring',key>=0);
+ if(key>=0){const el=$('main').querySelector(steps[key][2]);if(el){el.classList.add('target');if(key!==shown)el.scrollIntoView({block:'center'})}}shown=key;
+}
+async function run(label,fn){
+ if(busy)return; if(!ai){err='Demo mode: AI is not connected, so nothing was generated.';return render()}
+ busy=label;err='';render();
+ try{await fn()}catch(e){err='The AI request did not finish. Please try again. ('+(e.code||'bad reply')+')'}
+ busy='';save();render();
+}
+function addTopic(s,c,u,t){S.topics[s+'/'+c+'/'+u+'/'+t]={s,c,u,t,notes:''}}
+async function makeQuiz(name,scope,hard,key){
+ const f=S.topics[key]?.final;if(f&&!hard){quiz={name,items:f,key,pick:[],end:0};return}
+ await run('Writing your quiz…',async()=>{
+  const items=await ai.json(`${who()} Write 4 ${hard?'challenging':'grade-level'} multiple-choice questions on: ${scope}. Solve each yourself and check the answer. Reply only with a JSON array of {"q":string,"options":[4 strings],"answer":index 0-3,"why":short explanation,"concept":string}.`,{cache:false});
+  if(!Array.isArray(items)||!items.every(x=>x.q&&x.options?.[x.answer]!=null))throw {};
+  quiz={name,items,key,pick:[],end:hard?Date.now()+80000:0};
+ });
+}
+function submit(){
+ const q=quiz;if(!q||q.result)return;
+ const wrong=q.items.filter((x,i)=>q.pick[i]!==x.answer),n=q.items.length,sc=n-wrong.length,t=S.topics[q.key],blind=q.items.filter((x,i)=>q.pick[i]!==x.answer&&(q.conf||[])[i]==='sure'),prev=t?.hist?.slice(-1)[0],cmp=prev!=null?`Last try on this topic: ${Math.round(prev*100)}%, now: ${Math.round(sc/n*100)}%. `:'',bm=blind.length?`Blind spots, where you were sure but wrong: ${esc(blind.map(x=>x.concept).join(', '))}. `:'';if(t){t.hist=[...(t.hist||[]),sc/n];t.blind=blind.map(x=>x.concept)}
+ S.scores.unshift({d:today(),n:q.name,sc:sc+'/'+n});
+ if(!q.scored){S.xp+=sc*5;q.scored=1}
+ if(t){t.weak=[...new Set(wrong.map(x=>x.concept))];if(sc/n>=.75)t.done=true}
+ q.result=`Score ${sc}/${n}. `+cmp+bm+(wrong.length?'Possible gaps: '+esc(wrong.map(x=>x.concept).join(', '))+'. ':'')+(sc/n>=.75?'Good understanding. Try the next topic.':t?btn('again','Explain it differently'):'Revise these, then retake.');
+ save();render();
+}
+const A={
+go:v=>{page=v;cur='';quiz=null}, back:()=>{cur=''}, close:()=>{quiz=null},
+setup:()=>{const c=$('uc').value,board=c==='Other'?$('uo').value.trim():c,grade=$('ug').value,name=$('un').value.trim(),subs=[...new Set([...document.querySelectorAll('.us:checked')].map(x=>x.value).concat($('ux').value.split(',').map(x=>x.trim()).filter(Boolean)))];const miss=!board?'Choose your curriculum.':!grade?'Choose your grade.':!subs.length?'Pick at least one subject.':!name?'Add a nickname.':'';if(miss){$('se').textContent=miss;return}S.user={name,grade,board};S.subjects=subs;subj=subs[0];err=''},
+addS:()=>{const v=$('ns').value.trim();if(v&&!S.subjects.includes(v))S.subjects.push(v)},
+renS:v=>{const n=$('ns').value.trim();if(!n||S.subjects.includes(n))return;S.subjects=S.subjects.map(s=>s===v?n:s);[...S.tasks,...S.grades,...Object.values(S.topics)].forEach(x=>{if(x.s===v)x.s=n})},
+delS:v=>{S.subjects=S.subjects.filter(s=>s!==v);S.tasks=S.tasks.filter(t=>t.s!==v);S.grades=S.grades.filter(g=>g.s!==v);for(const k in S.topics)if(S.topics[k].s===v)delete S.topics[k]},
+learn:v=>{subj=v;page='My Learning';cur='';seed();if(!list(v).some(t=>t.c!=='Starter lessons')&&ai)A.course()},
+addT:()=>{const title=$('tt').value.trim(),due=$('td').value;if(!title||!due||!$('ts').value){err='Add a title, subject and due date.';return}S.tasks.push({id:String(Date.now()),title,due,s:$('ts').value,kind:$('tk').value,p:$('tp').value});err=''},
+done:v=>{const t=S.tasks.find(t=>t.id===v);t.done=!t.done;if(t.done&&!t.paid){S.xp+=10;t.paid=1}},
+delT:v=>{S.tasks=S.tasks.filter(t=>t.id!==v)},
+addTopic:()=>{const v=$('nt').value.trim();if(v&&subj)addTopic(subj,'My topics','My unit',v)},
+course:()=>run('Building your course…',async()=>{const s=subj,o=await ai.json(`${who()} Outline a short course for ${s}. Reply only with a JSON array of 3 chapters: {"c":chapter,"units":[{"u":unit,"topics":[2 topic names]}]}, 2 units each.`);o.forEach(c=>c.units.forEach(u=>u.topics.forEach(t=>addTopic(s,c.c,u.u,t))))}),
+topic:v=>{cur=v;subj=T().s;page='My Learning';quiz=null;if(!S.brk){S.run=true;S.act=Date.now()}if(!T().slides&&ai)A.lesson()},
+lesson:()=>run('Building your lesson…',async()=>{const t=T(),a=await ai.json(`${about()} Write a lesson that is fun to read, like an adventure story that teaches the topic accurately, as 5 cards. Reply only with a JSON array of {"icon":one emoji,"title":catchy string,"text":3 or 4 short sentences speaking to the student, with key terms wrapped in *asterisks*,"fact":one true surprising fact}. No questions.`,{cache:false});if(!Array.isArray(a)||!a.length||!a.every(x=>x.title&&typeof x.text==='string'))throw {};t.slides=a;t.step=0;t.rev=1;t.flip=false;t.text=a.map(x=>x.title+': '+x.text).join('\n')}),
+tap:()=>{T().rev=(T().rev||1)+1},
+flip:()=>{T().flip=true},
+speak:()=>{const t=T(),x=t.slides[t.step||0];if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(x.title+'. '+x.text.replace(/\*/g,'')))}},
+nextcard:()=>{const t=T();window.speechSynthesis?.cancel();t.step=(t.step||0)+1;t.rev=1;t.flip=false;if(t.step>=t.slides.length&&!t.paid){S.xp+=10;t.paid=1}},
+restart:()=>{const t=T();t.step=0;t.rev=1;t.flip=false;seen=''},
+again:()=>{cur=quiz.key;quiz=null;page='My Learning';A.ask('I struggled with: '+T().weak.join(', ')+'. Explain differently with a simpler example, revisit anything I need first, then give me one practice question.')},
+ask:v=>{const q=v||$('ask').value.trim();if(!q)return;const t=T();run('Tutor is thinking…',async()=>{const r=await ai([{role:'user',content:about()+' You are a patient tutor. Guide step by step, do not just hand over homework answers. Plain text. Lesson:\n'+(t.text||'none')},{role:'assistant',content:'Ready.'},...(t.chat||[]),{role:'user',content:q}],{cache:false});(t.chat||=[]).push({role:'user',content:q},{role:'assistant',content:r.text})})},
+quiz:v=>{if((T().secs||0)<QT.topic){err='Keep studying this topic to unlock the quiz.';return}makeQuiz(T().t,about(),v==='h',cur)},
+assess:v=>{const [k,l]=v.split('|'),x=S.topics[k];if(secsFor(x,l)<(l==='c'?QT.chapter:QT.unit)){err='Study more to unlock this test.';return}const set=list(x.s).filter(t=>t.c===x.c&&(l==='c'||t.u===x.u));makeQuiz(l==='c'?x.c+' assessment':x.u+' quiz',x.s+': '+set.map(t=>t.t).join(', '),false)},
+submit,
+addG:()=>{const s=$('gs').value,n=$('gn').value.trim(),m=$('gm').value,x=+$('gx').value;if(!s||!n||m===''||!(x>0)||+m<0||+m>x){err='Add a test name and a mark between 0 and the total.';return}S.grades.push({id:String(Date.now()),s,n,pct:+m/x*100});err=''},
+delG:v=>{S.grades=S.grades.filter(g=>g.id!==v)},
+tnext:()=>{S.tour++;if(S.tour>=steps.length){S.tour=-1;page='Dashboard'}else page=steps[S.tour][0];cur='';quiz=null},
+tback:()=>{S.tour=Math.max(0,S.tour-1);page=steps[S.tour][0]},
+tskip:()=>{S.tour=-1},
+replay:()=>{S.tour=0;page='Dashboard'},
+level:()=>{const b=$('cb').value.trim();if(!b){err='Enter a curriculum.';return}S.courses[level()]=S.topics;S.user.grade=$('cg').value;S.user.board=b;S.topics=S.courses[level()]||{};S.plan='';cur='';quiz=null},
+theme:v=>{S.theme=v;S.accent=THEMES[v][0]},
+plain:()=>{S.theme='Matcha';S.accent='#4ade80';S.mode='dark';S.font='Pixel';S.big=S.hc=false},
+goback:()=>{if(quiz){quiz=null;return}const p=H.pop();if(p){page=p.page;cur=p.cur}},
+sample:()=>{const dd=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};S.subjects.slice(0,3).forEach((x,i)=>S.tasks.push({id:'s'+Date.now()+i,title:x+' practice sheet',due:dd(i+1),s:x,kind:i?'Test':'Homework',p:i?'High':'Medium'}));const m=S.subjects[0];if(m&&!S.grades.some(g=>g.s===m))[['Quiz 1',62],['Test 1',70],['Test 2',78]].forEach(([n,p],i)=>S.grades.push({id:'g'+Date.now()+i,s:m,n,pct:p}))},
+fast:()=>{S.fast=!S.fast},
+askwipe:()=>{sure=true}, nowipe:()=>{sure=false},
+wipe:()=>{H=[];S={user:null,subjects:[],tasks:[],topics:{},scores:[],xp:0,hide:false,mins:{},start:0,plan:'',big:false,hc:false,grades:[],tour:0,courses:{},font:'Pixel',mode:'dark',theme:'Matcha',accent:'#4ade80'};sure=false;page='Dashboard';subj='';cur='';quiz=null;try{localStorage.removeItem('nexora-done')}catch(e){}},
+big:()=>{S.big=!S.big}, hc:()=>{S.hc=!S.hc},
+focus:()=>{if(!S.brk){S.run=true;S.act=Date.now()}},
+stop:()=>{S.run=false},
+here:()=>{ask=0;S.act=Date.now()},
+plan:()=>run('Planning your week…',async()=>{const data={today:today(),work:open(),weakTopics:Object.values(S.topics).filter(t=>t.weak?.length).map(t=>({subject:t.s,topic:t.t,gaps:t.weak})),minutesStudied:S.mins};S.plan=(await ai(`${who()} Make a short, realistic 3-day study plan in plain text from this data. Put urgent work first, then weak topics, and give a reason for each. Include breaks. Data: ${JSON.stringify(data)}`,{cache:false})).text})
+};
+let shown=-1;
+const steps=[['Dashboard','This is home. Press the highlighted Study Next tile to see what to do first.','[data-v="Study Next"]'],['My Subjects','Type a subject name in the box, then press the highlighted button.','[data-a="addS"]'],['My Work','Fill in the title, subject and due date, then press the highlighted button.','[data-a="addT"]'],['My Learning','Pick a subject, then press the highlighted button. Open a topic for lessons, the tutor and quizzes.','[data-a="course"]'],['Focus Mode','Press the highlighted button to start timing, and stop when you finish.','[data-a="focus"],[data-a="stop"]'],['Grades','Enter a test name and mark, then press the highlighted button.','[data-a="addG"]']];
+function tourCard(){return '<div id="tour" role="dialog" aria-label="Guide">'+card(`<h3>${steps[S.tour][0]} (${S.tour+1} of ${steps.length})</h3><p>${steps[S.tour][1]}</p>${S.tour?btn('tback','Back'):''} ${btn('tnext',S.tour===steps.length-1?'Finish':'Next')} ${btn('tskip','Skip')}`)+'</div>'}
+function avg(a){return a.reduce((x,y)=>x+y,0)/a.length}
+function forecast(g){const p=g.map(x=>x.pct),n=p.length;if(n<2)return 'Add one more mark to see an estimate.';const e=Math.max(0,Math.min(100,p[n-1]+(p[n-1]-p[0])/(n-1)));return `Estimated next test: ${e.toFixed(1)}%<br>Estimated future grade: ${avg([...p,e]).toFixed(1)}%`}
+// Ready-made maths lessons for three grade bands; they work without AI
+const STARTERS=[
+['Adding numbers',[['🍎','Put together','Adding means putting groups together. 2 apples and 3 apples make 5 apples.','What is 1 + 2?',['2','3','4'],1,'1 and 2 more is 3.'],['🐸','Count on','For 6 + 2, start at 6 and count two more: 7, 8.','What is 5 + 2?',['6','7','8'],1,'Count 6, 7.'],['🔄','Swap them','4 + 1 and 1 + 4 give the same answer.','Which equals 2 + 5?',['5 + 2','5 + 5','2 + 2'],0,'Order does not change a sum.']],[['3 + 4 = ?',['6','7','8'],1],['6 + 3 = ?',['9','8','10'],0],['0 + 5 = ?',['0','6','5'],2],['2 + 6 = ?',['7','8','9'],1]]],
+['Fractions',[['🍕','Equal parts','A fraction shows equal parts of a whole. In 3/8, the whole has 8 parts and we take 3.','A pizza has 4 equal slices. One slice is…',['1/4','4/1','1/3'],0,'1 part out of 4.'],['🪞','Same amount','1/2 and 2/4 are the same amount.','Which equals 1/2?',['1/3','3/6','2/3'],1,'3 is half of 6.'],['➕','Add them','With the same bottom number, add only the top numbers: 1/5 + 2/5 = 3/5.','What is 1/7 + 2/7?',['3/14','3/7','2/7'],1,'The bottom stays 7.']],[['1/4 + 2/4 = ?',['3/8','3/4','2/4'],1],['5/7 - 2/7 = ?',['3/7','7/7','3/0'],0],['Which equals 2/3?',['3/2','2/6','4/6'],2],['Top number of 3/8?',['8','3','11'],1]]],
+['Linear equations',[['⚖️','A balance','An equation is like a balance. Do the same to both sides.','To undo + 4, you…',['add 4','subtract 4','multiply by 4'],1,'Subtraction undoes addition.'],['🔍','Solve it','2x + 3 = 11. Subtract 3: 2x = 8. Divide by 2: x = 4.','Solve x + 2 = 9',['11','7','18'],1,'9 - 2 = 7.'],['✅','Check it','Put your answer back in: 2 × 4 + 3 = 11.','Is x = 3 right for 3x = 9?',['Yes','No','Cannot tell'],0,'3 × 3 = 9.']],[['x + 5 = 12, x = ?',['7','17','5'],0],['3x = 18, x = ?',['15','6','21'],1],['2x - 1 = 9, x = ?',['4','8','5'],2],['4x + 2 = 14, x = ?',['3','4','12'],0]]]];
+function seed(){if(!S.user)return;const g=+S.user.grade,[name,slides,final]=STARTERS[g<=3?0:g<=6?1:2];S.subjects.filter(s=>/math/i.test(s)).forEach(s=>{const k=s+'/Starter lessons/Ready to study/'+name;if(S.topics[k])return;addTopic(s,'Starter lessons','Ready to study',name);Object.assign(S.topics[k],{slides:slides.map(([icon,title,text,q,options,answer,why])=>({icon,title,text,q,options,answer,why})),final:final.map(([q,options,answer])=>({q,options,answer,why:'',concept:name})),text:slides.map(x=>x[2]).join(' ')})})}
+const FACTS={'Put together':'The + sign is called “plus”.','Count on':'Start from the bigger number and counting is quicker.','Swap them':'This trick works for adding, but not for taking away.','Equal parts':'The bottom number is called the denominator.','Same amount':'These are called equivalent fractions.','Add them':'The top number is called the numerator.','A balance':'The word “algebra” comes from the Arabic “al-jabr”.','Solve it':'Undo + and − first, then × and ÷.','Check it':'Checking helps you catch your own mistakes.'};
+const bits=x=>x.text.split(/(?<=[.!?])\s+/);
+let seen='';
+function player(t){
+ if(!t.slides)return `<p>Your lesson is not ready yet.</p>${btn('lesson','Get my lesson')}`;
+ const i=t.step||0,x=t.slides[i],key=cur+i,fresh=key!==seen;seen=key;
+ if(!x)return `${fresh?'<div class="rain" aria-hidden="true">'+[...Array(30)].map((_,n)=>`<i style="left:${n*37%100}%;animation-delay:${n%10/8}s">${['🎉','⭐','✨','🎈'][n%4]}</i>`).join('')+'</div>':''}<div class="scene s0 in"><div class="hero">🏆</div><h2>You did it!</h2><p>${'⭐'.repeat(t.slides.length)}</p>${btn('restart','Read again')}<p>Your quiz is at the bottom of this page. It unlocks after enough study time.</p></div>`;
+ const all=bits(x),r=t.rev||1,fact=x.fact||FACTS[x.title];
+ return `<progress value="${i+1}" max="${t.slides.length}" aria-label="Lesson progress"></progress><div class="scene s${i%4} ${fresh?'in':''}"><div class="hero">${esc(x.icon)}</div><h2>${esc(x.title)}</h2>${all.slice(0,r).map((b,n)=>`<p class="line ${n===r-1?'new':''}">${esc(b).replace(/\*(.+?)\*/g,'<mark>$1</mark>')}</p>`).join('')}${r<all.length?btn('tap','Tap for more ✨'):(fact?btn('flip',t.flip?'🤯 '+esc(fact):'🎁 Open the surprise')+'<br>':'')+btn('nextcard',i===t.slides.length-1?'Finish 🏁':'Next adventure 🚀')}<br>${btn('speak','🔊 Read to me')}</div><p class="dim">Check lessons with your textbook.</p>`;
+}
+// ---------- Study timer ----------
+const QT={get topic(){return S.fast?10:180},get unit(){return S.fast?20:360},get chapter(){return S.fast?30:600}}; // seconds of study needed to unlock tests
+let ask=0;
+const clock=n=>`${Math.floor(n/3600)}:${String(Math.floor(n%3600/60)).padStart(2,'0')}:${String(Math.floor(n%60)).padStart(2,'0')}`;
+const mmss=n=>`${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
+const secsFor=(x,l)=>list(x.s).filter(t=>t.c===x.c&&(l==='c'||t.u===x.u)).reduce((a,t)=>a+(t.secs||0),0);
+function hdr(){const b=$('tb');if(!b)return;const n=(S.sec||{})[today()]||0;$('studyclock').textContent=S.user?`⏱ ${clock(n)} today · break in ${60-Math.floor((S.since||0)/60)} min`:'';b.dataset.a=S.run?'stop':'focus';b.textContent=S.run?'⏸ Pause':'▶ Start studying'}
+const confetti=()=>'<div class="rain" aria-hidden="true">'+[...Array(30)].map((_,n)=>`<i style="left:${n*37%100}%;animation-delay:${n%10/8}s">${['🎉','⭐','✨','🎈'][n%4]}</i>`).join('')+'</div>';
+function overlay(){const o=$('over'),m=S.brk?'b':ask?'a':'';if(o.dataset.m===m)return;o.dataset.m=m;
+ o.innerHTML=m==='b'?`<div class="ov">${confetti()}<div class="hero">☕</div><h2>Break time!</h2><p class="big" id="bt"></p><p>Stretch, drink some water and rest your eyes. Your study timer is paused.</p></div>`:m==='a'?`<div class="ov" role="alertdialog"><h2>Still studying?</h2><p>Press the button within a minute so your time keeps counting.</p>${btn('here','Yes, I am here')}</div>`:''}
+function engine(){
+ if(!S.user)return;S.sec??={};S.mins??={};S.since??=0;S.act??=Date.now();const d=today();
+ if(S.brk){if(Date.now()>=S.brk){S.brk=0;S.act=Date.now();save();overlay();render()}else{const e=$('bt');if(e)e.textContent=mmss((S.brk-Date.now())/1000)}return}
+ if(!S.run||document.hidden)return;
+ if(ask){if(Date.now()>ask){ask=0;S.run=false;err='Timer paused because no activity was detected.';save();overlay();render()}return}
+ if(Date.now()-S.act>300000){ask=Date.now()+60000;overlay();return}
+ S.sec[d]=(S.sec[d]||0)+1;S.since++;S.mins[d]=Math.floor(S.sec[d]/60);
+ const t=cur&&page==='My Learning'?S.topics[cur]:null;if(t){t.secs=(t.secs||0)+1;const e=$('ql');if(e)e.textContent=mmss(QT.topic-t.secs)}
+ let redraw=false;
+ if(S.sec[d]%600===0){S.xp+=2;redraw=true}
+ if(S.sec[d]===7200&&S.bonus!==d){S.xp+=50;S.bonus=d;redraw=true}
+ if(t&&t.secs===QT.topic)redraw=true;
+ if(S.since>=3600){S.since=0;S.brk=Date.now()+900000;save();overlay();redraw=true}
+ if(S.sec[d]%10===0)save();
+ hdr();if(redraw)render();
+}
+['click','keydown','touchstart','scroll'].forEach(e=>addEventListener(e,()=>{S.act=Date.now()},true));
+function quizBox(t){const left=QT.topic-(t.secs||0);return card(`<h3>Test yourself</h3>${left>0?`<button class="qz" disabled>🔒 Topic quiz unlocks in <span id="ql">${mmss(left)}</span> of study</button><p class="dim">Study time counts while the timer at the top is running.</p>`:`<button class="qz" data-a="quiz" data-v="n">📝 Topic quiz</button><button class="hz" data-a="quiz" data-v="h">🔥 Hard Mode (timed)</button>`}`)}
+function lockBtn(cls,text,v,have,need){const left=need-have;return left>0?`<button class="${cls}" disabled>🔒 ${esc(text)} (${Math.ceil(left/60)} min of study left)</button>`:`<button class="${cls}" data-a="assess" data-v="${esc(v)}">${esc(text)}</button>`}
+function examBox(){
+ const es=Object.entries(S.topics).filter(([,t])=>t.s===subj);if(!es.length)return '';
+ return card('<h3>Unit and chapter tests</h3><p class="dim">They unlock after you study enough topics in that unit or chapter.</p>'+[...new Set(es.map(([,t])=>t.c))].map(c=>{
+  const inC=es.filter(([,t])=>t.c===c),k0=inC[0][0];
+  return `<p><b>${esc(c)}</b></p>`+[...new Set(inC.map(([,t])=>t.u))].map(u=>{const k=inC.find(([,t])=>t.u===u)[0];return lockBtn('uz','🧩 Unit test: '+u,k+'|u',secsFor(S.topics[k],'u'),QT.unit)}).join('')+lockBtn('cz','🏆 Chapter test',k0+'|c',secsFor(S.topics[k0],'c'),QT.chapter)}).join(''))}
+const RANKS=[['Bronze','#cd7f32',0],['Silver','#c8d0d8',100],['Gold','#ffd23f',300],['Platinum','#7dd3d8',600],['Diamond','#60d5ff',1000],['Ruby','#e11d48',1600],['Emerald','#10b981',2500]].map(([n,c,min])=>({n,c,min}));
+function rank(){let i=0;RANKS.forEach((r,k)=>{if(S.xp>=r.min)i=k});return {...RANKS[i],i}}
+const rankIcon=(c,z)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 6-8 14L4 8z" fill="${c}" stroke="#0007" stroke-width=".6"/><path d="M4 8h16M12 2l-3 6 3 14 3-14z" fill="none" stroke="#fff9" stroke-width=".7"/></svg>`;
+function chart(){
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d.toLocaleDateString('en-CA')}),max=Math.max(1,...days.map(d=>S.mins[d]||0));
+ return '<h3>Study minutes, last 7 days</h3>'+days.map(d=>`<div>${d.slice(5)}: ${S.mins[d]||0} min<div class="bar" style="width:${(S.mins[d]||0)/max*100}%"></div></div>`).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||busy)return;err='';const was={page,cur,q:!!quiz};A[b.dataset.a](b.dataset.v);if(b.dataset.a!=='goback'&&!was.q&&(page!==was.page||cur!==was.cur)){H.push({page:was.page,cur:was.cur});if(H.length>30)H.shift()}save();render()});
+document.addEventListener('input',e=>{if(e.target.id==='notes'){T().notes=e.target.value;save()}if(e.target.id==='sc'){S.accent=e.target.value;look();save()}if(e.target.dataset.c)(quiz.conf||=[])[e.target.dataset.c]=e.target.value;if(e.target.dataset.i)quiz.pick[e.target.dataset.i]=+e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='pick'){subj=e.target.value;render()}
+if(e.target.id==='uc'||e.target.id==='ug'){const c=$('uc').value,g=$('ug').value;$('uo').hidden=c!=='Other';$('ug').disabled=!c;$('subs').innerHTML=c&&g?boxes(c,g):'Choose your curriculum and grade first.'}
+const k={sf:'font',sm:'mode'}[e.target.id];if(k){S[k]=e.target.value;save();render()}});
+$('menu').onclick=()=>{S.hide=!S.hide;save();render()};
+$('bell').onclick=()=>{if(S.user){A.go('My Work');render()}};
+setInterval(()=>{engine();if(quiz?.end&&!quiz.result){const s=Math.ceil((quiz.end-Date.now())/1000);if(s<=0)submit();else if($('clock'))$('clock').textContent=s+' seconds left'}},500);
+subj=S.subjects[0]||'';render();
+(async()=>{ai=window.claude?await claude.use('sample'):null;if(!ai){ai=null;render()}})();
+</script></body></html>
